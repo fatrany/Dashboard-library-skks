@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Audio Buku SK Kampung Selamat</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background: #f4f6f8;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(180deg, #00c6ff, #0072ff);
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.menu li:hover, .active {
+    background: black;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* HEADER */
+.header {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    color: #0072ff;
+}
+
+/* CARD UTAMA */
+.featured {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: black;
+    color: white;
+}
+
+/* GRID BUKU */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* RIGHT PANEL */
+.right-panel {
+    width: 300px;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.btn-submit {
+    width: 100%;
+    background: #0072ff;
+    color: white;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px){
+    .right-panel{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>📚 SKKS</h2>
+    <ul class="menu">
+        <li class="active">Library</li>
+        <li>Dashboard</li>
+        <li>Cerita Dibaca</li>
+        <li>Koleksi</li>
+        <li>Bantuan</li>
+    </ul>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="header">
+        <h1>DASHBOARD AUDIO BUKU</h1>
+        <p>SK Kampung Selamat</p>
+    </div>
+
+    <!-- FEATURE -->
+    <div class="featured">
+        <h2>Hikayat Puteri Delima</h2>
+        <p>Puteri yang menyamar membantu rakyat jelata</p>
+        <button class="btn-primary" onclick="playAudio()">▶ Baca Sekarang</button>
+    </div>
+
+    <!-- GRID -->
+    <h3>Buku Bahasa Melayu</h3>
+    <div class="grid">
+
+        <div class="card" onclick="openBook('Misteri Kasut Hilang')">
+            👟
+            <p>Misteri Kasut</p>
+        </div>
+
+        <div class="card" onclick="openBook('Puteri Delima')">
+            👑
+            <p>Puteri Delima</p>
+        </div>
+
+        <div class="card" onclick="openBook('Sang Kancil')">
+            🦌
+            <p>Sang Kancil</p>
+        </div>
+
+        <div class="card" onclick="openBook('Payung Makcik')">
+            ☂️
+            <p>Payung Makcik</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+    <h3>👋 Tunggu Sekejap!</h3>
+    <p>Masukkan nama dahulu</p>
+
+    <input type="text" id="nama" placeholder="Nama Murid">
+    <input type="text" id="kelas" placeholder="Kelas">
+
+    <button class="btn-submit" onclick="mula()">Teruskan</button>
+</div>
+
+<script>
+
+function playAudio(){
+    alert("Audio dimainkan 🎧");
+}
+
+function openBook(book){
+    alert("Buka buku: " + book);
+}
+
+function mula(){
+    let nama = document.getElementById("nama").value;
+    let kelas = document.getElementById("kelas").value;
+
+    if(nama === "" || kelas === ""){
+        alert("Sila isi nama & kelas");
+    } else {
+        alert("Selamat datang " + nama + " dari kelas " + kelas);
+    }
+}
+
+</script>
+
+</body>
+</html>
